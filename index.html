@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sirjii! 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#ff00cc;
+--secondary:#333399;
+--bg:#0f0f13;
+--glass:rgba(255,255,255,0.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:white;
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+}
+
+.container{
+width:100%;
+max-width:500px;
+padding:20px;
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+.step{
+display:none;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+height:100%;
+animation:fadeIn .5s ease;
+}
+
+.step.active{
+display:flex;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+h1{
+font-size:2.5rem;
+font-weight:900;
+background:linear-gradient(to right,#fff,var(--primary));
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin-bottom:30px;
+line-height:1.2;
+}
+
+.emoji-display{
+font-size:5rem;
+margin-bottom:30px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+.btn-group{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:15px 30px;
+font-size:1.2rem;
+border:none;
+border-radius:50px;
+cursor:pointer;
+font-weight:600;
+transition:.2s;
+}
+
+.btn-primary{
+background:linear-gradient(45deg,var(--primary),var(--secondary));
+color:white;
+box-shadow:0 0 15px var(--primary);
+}
+
+.btn-secondary{
+background:rgba(255,255,255,0.1);
+color:white;
+border:1px solid rgba(255,255,255,0.2);
+}
+
+.btn:active{
+transform:scale(.95);
+}
+
+.candle{
+font-size:6rem;
+transition:.5s;
+}
+
+.lit{
+filter:drop-shadow(0 0 20px #ffaa00);
+animation:flicker .5s infinite alternate;
+}
+
+@keyframes flicker{
+0%{transform:scale(1);}
+100%{transform:scale(1.1);}
+}
+
+.balloon{
+position:absolute;
+bottom:-100px;
+font-size:3rem;
+animation:floatUp 4s linear forwards;
+}
+
+@keyframes floatUp{
+to{transform:translateY(-120vh) rotate(20deg);}
+}
+
+.cake-container{
+position:relative;
+display:inline-block;
+}
+
+.knife{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%) rotate(45deg);
+font-size:4rem;
+opacity:0;
+transition:.3s;
+}
+
+.cut .knife{
+opacity:1;
+animation:slice .5s forwards;
+}
+
+@keyframes slice{
+0%{transform:translate(-50%,-50%) rotate(45deg);}
+100%{transform:translate(50%,50%) rotate(45deg);}
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:red;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{transform:translateY(100vh) rotate(720deg);}
+}
+
+.notes-container{
+display:none;
+width:100%;
+max-width:600px;
+margin:auto;
+padding:20px;
+overflow-y:auto;
+max-height:80vh;
+}
+
+.note-card{
+background:var(--glass);
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+border-left:4px solid var(--primary);
+transform:translateX(-20px);
+opacity:0;
+transition:.5s;
+}
+
+.note-card.visible{
+transform:translateX(0);
+opacity:1;
+}
+
+.note-title{
+font-weight:600;
+color:var(--primary);
+margin-bottom:5px;
+}
+
+.note-text{
+line-height:1.5;
+color:#eee;
+}
+
+#btnNo{
+position:relative;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- STEP1 -->
+<div class="step active" id="step1">
+
+<div class="emoji-display">🎂</div>
+
+<h1>It's your special day...</h1>
+
+<p style="margin-bottom:30px;color:#ccc;">
+Because you are special to me!!
+</p>
+
+<div class="btn-group">
+
+<button class="btn btn-primary" onclick="nextStep(2)">Yes</button>
+
+<button class="btn btn-secondary" id="btnNo"
+onmouseover="runAway(event)"
+onclick="runAway(event)">
+No
+</button>
+
+</div>
+</div>
+
+<!-- STEP2 -->
+
+<div class="step" id="step2">
+
+<div class="emoji-display">👀</div>
+
+<h1>Do you wanna see what I made for you??</h1>
+
+<div class="btn-group">
+
+<button class="btn btn-primary" onclick="nextStep(3)">Yes</button>
+
+<button class="btn btn-secondary"
+onmouseover="runAway(event)"
+onclick="runAway(event)">
+No
+</button>
+
+</div>
+</div>
+
+<!-- STEP3 -->
+
+<div class="step" id="step3">
+
+<div class="emoji-display">🎁</div>
+
+<h1>Have a look at it, Sirjii!</h1>
+
+<button class="btn btn-primary" onclick="nextStep(4)">
+Have a look
+</button>
+
+</div>
+
+<!-- STEP4 -->
+
+<div class="step" id="step4">
+
+<div class="emoji-display candle" id="candle">🕯️</div>
+
+<h1>Light on</h1>
+
+<button class="btn btn-primary" onclick="lightCandle()">
+Light on
+</button>
+
+</div>
+
+<!-- STEP5 -->
+
+<div class="step" id="step5">
+
+<div class="emoji-display">🎉</div>
+
+<h1>Decorate</h1>
+
+<button class="btn btn-primary" onclick="decorate()">
+Decorate
+</button>
+
+</div>
+
+<!-- STEP6 -->
+
+<div class="step" id="step6">
+
+<div class="emoji-display">🎈</div>
+
+<h1>Fly the balloon</h1>
+
+<button class="btn btn-primary" onclick="flyBalloon()">
+Fly the balloon
+</button>
+
+</div>
+
+<!-- STEP7 -->
+
+<div class="step" id="step7">
+
+<div class="cake-container" id="cakeContainer">
+
+<div class="emoji-display">🎂</div>
+
+<div class="knife">🔪</div>
+
+</div>
+
+<h1>Let's cut the cake, Babuu</h1>
+
+<button class="btn btn-primary" onclick="cutCake()">
+Cut cake
+</button>
+
+</div>
+
+<!-- STEP8 -->
+
+<div class="step" id="step8">
+
+<div class="emoji-display">💌</div>
+
+<h1>I have a special message for you</h1>
+
+<button class="btn btn-primary" onclick="showNotes()">
+Show Message
+</button>
+
+</div>
+
+<!-- NOTES -->
+
+<div class="notes-container" id="notesSection">
+
+<h2 style="text-align:center;margin-bottom:20px;color:var(--primary);">
+My Wishes For You
+</h2>
+
+<div class="note-card">
+
+<div class="note-title">To My Best Friend</div>
+
+<div class="note-text">
+
+Happy Birthday Bachhaaw 🎂❤️<br><br>
+
+Sabse pehle thank you meri life me aane ke liye.
+Tumhare saath baat karna mujhe bhttt accha lagta hai. 🥰
+Kabhi kabhi tum bht irritate bhi kar dete ho 😒 but phir bhi tum hi ho jisse baat karna mujhe sabse zyada pasand hai.🥰
+tum hamesha khush raho, thoda kam pagal ho jao, aur mujhse hamesha pyar krte rehnaa🫶🥹
+Happy Birthday mera betaaaaaa.... ❤️
+
+</div>
+</div>
+
+<div class="note-card">
+
+<div class="note-title">The Important Part</div>
+
+<div class="note-text">
+
+Tum meri life ka sabse important part ho. ❤️
+Thank you meri bakwaas sunne ke liye, mujhe hasane ke liye, aur kabhi kabhi tang karne ke liye bhi.
+
+
+Aaj ke din khush rho.. amma ki blessings bhi hamesha tumhare sath h vo bhi khush hongi ki aaj tum ek sal or bade ho gye ❤️vo alag bat h harkaton se to vhi same hoo😂
+
+
+Happy Birthday once again, Bachhaaw 🎂❤️
+
+
+</div>
+
+</div>
+
+<div class="note-card">
+
+<div class="note-title">I Love You</div>
+
+<div class="note-text">
+
+i loveeeeeee youuuuuu so muchhhhhhhh mera babu😘 mera beta🥹mera shona🎀 meraaaa bbyyy😘😘 i love you a lotttt thanks for everything mera babu🥺💖
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function nextStep(stepNumber){
+
+document.querySelectorAll('.step').forEach(step=>{
+step.classList.remove('active');
+});
+
+document.getElementById('step'+stepNumber).classList.add('active');
+
+}
+
+function runAway(e){
+
+const btn=e.target;
+
+const x=Math.random()*200-100;
+
+const y=Math.random()*200-100;
+
+btn.style.transform=`translate(${x}px,${y}px)`;
+
+}
+
+function lightCandle(){
+
+document.getElementById("candle").classList.add("lit");
+
+setTimeout(()=>nextStep(5),1500);
+
+}
+
+function decorate(){
+
+for(let i=0;i<40;i++){
+
+const confetti=document.createElement("div");
+
+confetti.className="confetti";
+
+confetti.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(confetti);
+
+setTimeout(()=>confetti.remove(),4000);
+
+}
+
+setTimeout(()=>nextStep(6),1500);
+
+}
+
+function flyBalloon(){
+
+for(let i=0;i<8;i++){
+
+const balloon=document.createElement("div");
+
+balloon.className="balloon";
+
+balloon.innerHTML="🎈";
+
+balloon.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(balloon);
+
+setTimeout(()=>balloon.remove(),4000);
+
+}
+
+setTimeout(()=>nextStep(7),2000);
+
+}
+
+function cutCake(){
+
+document.getElementById("cakeContainer").classList.add("cut");
+
+setTimeout(()=>nextStep(8),1500);
+
+}
+
+function showNotes(){
+
+document.querySelectorAll('.step').forEach(step=>{
+step.style.display="none";
+});
+
+const notes=document.getElementById("notesSection");
+
+notes.style.display="block";
+
+const cards=document.querySelectorAll(".note-card");
+
+cards.forEach((card,index)=>{
+
+setTimeout(()=>{
+card.classList.add("visible");
+},index*500);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
